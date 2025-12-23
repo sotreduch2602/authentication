@@ -17,6 +17,11 @@ export const SignupFormSchema = z.object({
     .trim(),
 });
 
+export const LoginFormSchema = z.object({
+  email: z.email({ error: "Please enter a valid email." }).trim(),
+  password: z.string().min(1, { error: "Password is required." }).trim(),
+});
+
 export type FormState =
   | {
       errors?: {
@@ -27,3 +32,8 @@ export type FormState =
       message?: string;
     }
   | undefined;
+
+export type SessionPayload = {
+  userId: number;
+  expiresAt: Date;
+};
